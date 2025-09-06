@@ -1011,8 +1011,9 @@ private struct PropertyDictionary: Codable {
                 result[key.stringValue] = value
             }
         } else {
-            // Fallback to default behavior - order not preserved
-            for key in container.allKeys {
+            // Fallback to default behavior - order not preserved, sort to make stable.
+            let orderedKeys = container.allKeys.sorted { $0.stringValue < $1.stringValue }
+            for key in orderedKeys {
                 let value = try container.decode(JSONSchema.self, forKey: key)
                 result[key.stringValue] = value
             }
